@@ -9,7 +9,8 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
-    <ModName>CharacterVoiceLines</ModName>
+    <Version>1.0.0</Version>
+    <ModName>Regent_Voice_Lines_v$(Version)</ModName>
     <STS2GamePath Condition="'$(STS2GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</STS2GamePath>
   </PropertyGroup>
 

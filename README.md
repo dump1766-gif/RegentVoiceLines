@@ -17,8 +17,8 @@ recordings are intentionally excluded. See the
 ## Source layout
 
 ```
-RegentVoiceLines/
-├── CharacterVoiceLines/      # the actual mod folder (this is what gets shipped)
+RegentVoiceLines/             # repo root
+├── RegentVoiceLines/         # mod source folder
 │   ├── *.cs                  # C# source
 │   ├── Patches/*.cs          # Harmony patches against STS2's Hook API
 │   ├── CharacterVoiceLines.csproj
@@ -32,7 +32,7 @@ RegentVoiceLines/
 ```
 
 For end-user installation, configuration, and troubleshooting, read
-[CharacterVoiceLines/README.md](CharacterVoiceLines/README.md).
+[RegentVoiceLines/README.md](RegentVoiceLines/README.md).
 
 For developer / build notes (Chinese), read
 [README.zh-TW.md](README.zh-TW.md).
@@ -42,12 +42,13 @@ For developer / build notes (Chinese), read
 Requires **.NET 9 SDK** and a local copy of Slay the Spire 2.
 
 ```powershell
-cd CharacterVoiceLines
+cd RegentVoiceLines
 dotnet build -c Release
 ```
 
-By default this deploys the built DLL to
-`C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\CharacterVoiceLines\`.
+By default this deploys the built mod to
+`C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Regent_Voice_Lines_v<version>\`,
+where `<version>` is the `<Version>` property in `CharacterVoiceLines.csproj`.
 To target a different install path, copy `local.props.example` to
 `local.props` and edit `STS2GamePath` inside.
 

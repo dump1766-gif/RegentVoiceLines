@@ -19,11 +19,11 @@ plays twice in a row.
 
 ## Installation
 
-1. Drop the `CharacterVoiceLines/` folder into your Slay the Spire 2
-   mods directory:
+1. Drop the `Regent_Voice_Lines_v1.0.0/` folder (from the release archive)
+   into your Slay the Spire 2 mods directory:
 
    ```
-   <Slay the Spire 2>/mods/CharacterVoiceLines/
+   <Slay the Spire 2>/mods/Regent_Voice_Lines_v1.0.0/
    ```
 
    On Windows, the default Steam install is:

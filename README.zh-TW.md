@@ -19,8 +19,8 @@
 ## 開發背景
 
 這份 README 是給 maintainer / 開發者看的。
-玩家面向的英文使用說明在 [`CharacterVoiceLines/README.md`](CharacterVoiceLines/README.md)，
-Nexus Mods 上要貼的描述在 [`CharacterVoiceLines/NEXUS_DESCRIPTION.bbcode`](CharacterVoiceLines/NEXUS_DESCRIPTION.bbcode)。
+玩家面向的英文使用說明在 [`RegentVoiceLines/README.md`](RegentVoiceLines/README.md)，
+Nexus Mods 上要貼的描述在 [`RegentVoiceLines/NEXUS_DESCRIPTION.bbcode`](RegentVoiceLines/NEXUS_DESCRIPTION.bbcode)。
 
 ## 架構
 
@@ -43,13 +43,14 @@ Nexus Mods 上要貼的描述在 [`CharacterVoiceLines/NEXUS_DESCRIPTION.bbcode`
 需要 `.NET 9 SDK` 與本機 Slay the Spire 2 安裝。
 
 ```powershell
-cd CharacterVoiceLines
+cd RegentVoiceLines
 dotnet build -c Release
 ```
 
-CSProj 預設會 deploy 到 `C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\CharacterVoiceLines\`。
-要指定不同的遊戲路徑，把 `CharacterVoiceLines/local.props.example` 複製成
-`CharacterVoiceLines/local.props` 並改裡面的 `STS2GamePath`。
+CSProj 預設會 deploy 到 `C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Regent_Voice_Lines_v<version>\`，
+版本號取自 csproj 裡的 `<Version>` 屬性。
+要指定不同的遊戲路徑，把 `RegentVoiceLines/local.props.example` 複製成
+`RegentVoiceLines/local.props` 並改裡面的 `STS2GamePath`。
 
 ## 信用 / 授權
 
