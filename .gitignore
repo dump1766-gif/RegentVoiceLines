@@ -1,0 +1,35 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/*.dll
+**/*.pdb
+**/*.exe
+
+# Local config (per-machine paths etc.)
+**/local.props
+
+# Voice recordings — property of Toono Ao, not distributed via this repo.
+# Get the full release from Nexus Mods.
+**/audio/*.wav
+**/audio/*.mp3
+**/audio/*.ogg
+**/audio/*.flac
+
+# Nexus / launch deliverables (kept locally only, not source)
+NEXUS_DESCRIPTION.bbcode
+NEXUS_DESCRIPTION.en.md
+NEXUS_DESCRIPTION.ja.md
+NEXUS_DESCRIPTION.ja.pdf
+md_to_pdf.py
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store

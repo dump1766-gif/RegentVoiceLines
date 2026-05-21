@@ -1,0 +1,49 @@
+{
+  "enabled": true,
+  "targetCharacterIds": [
+    "REGENT"
+  ],
+  "nearDeathHpRatio": 0.25,
+  "globalCooldownSeconds": 0.45,
+  "volumeDb": 0.0,
+  "eventCooldownSeconds": {
+    "attack": 2.0,
+    "hurt": 1.5,
+    "nearDeath": 6.0,
+    "death": 0.0,
+    "enterBattle": 5.0,
+    "winBattle": 5.0
+  },
+  "lines": {
+    "attack": [
+      "audio/attack_01.wav",
+      "audio/attack_02.wav",
+      "audio/attack_03.wav",
+      "audio/attack_04.wav"
+    ],
+    "hurt": [
+      "audio/hurt_01.wav",
+      "audio/hurt_02.wav",
+      "audio/hurt_03.wav"
+    ],
+    "nearDeath": [
+      "audio/near_death_01.wav",
+      "audio/near_death_02.wav",
+      "audio/near_death_03.wav"
+    ],
+    "death": [
+      "audio/death_01.wav",
+      "audio/death_02.wav"
+    ],
+    "enterBattle": [
+      "audio/enter_battle_01.wav",
+      "audio/enter_battle_02.wav",
+      "audio/enter_battle_03.wav"
+    ],
+    "winBattle": [
+      "audio/win_battle_01.wav",
+      "audio/win_battle_02.wav",
+      "audio/win_battle_03.wav"
+    ]
+  }
+}

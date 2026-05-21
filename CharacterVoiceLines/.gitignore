@@ -1,0 +1,3 @@
+# Build artifacts, local.props, and audio file exclusions are handled by
+# the repository-root .gitignore. Leave this file mostly empty so the
+# top-level rules apply.

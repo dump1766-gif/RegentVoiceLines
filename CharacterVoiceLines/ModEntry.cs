@@ -1,0 +1,20 @@
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Modding;
+
+namespace CharacterVoiceLines;
+
+[ModInitializer(nameof(Initialize))]
+public static class ModEntry
+{
+    private const string HarmonyId = "dump.sts2.character_voice_lines";
+
+    public static void Initialize()
+    {
+        VoiceLineRuntime.Initialize();
+
+        var harmony = new Harmony(HarmonyId);
+        harmony.PatchAll(typeof(ModEntry).Assembly);
+
+        VoiceLineLog.Info("CharacterVoiceLines initialized.");
+    }
+}

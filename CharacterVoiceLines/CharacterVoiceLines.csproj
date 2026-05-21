@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CharacterVoiceLines</AssemblyName>
+    <RootNamespace>CharacterVoiceLines</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <ModName>CharacterVoiceLines</ModName>
+    <STS2GamePath Condition="'$(STS2GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</STS2GamePath>
+  </PropertyGroup>
+
+  <Import Project="local.props" Condition="Exists('local.props')" />
+
+  <PropertyGroup>
+    <ModOutputDir>$(STS2GamePath)\mods\$(ModName)</ModOutputDir>
+    <Sts2DataDir>$(STS2GamePath)\data_sts2_windows_x86_64</Sts2DataDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="CharacterVoiceLines.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="voice_lines.json5" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="audio\**\*.wav" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="audio\**\*.mp3" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="InstallMod" AfterTargets="Build" Condition="Exists('$(STS2GamePath)')">
+    <MakeDir Directories="$(ModOutputDir)" />
+    <MakeDir Directories="$(ModOutputDir)\audio" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(ProjectDir)CharacterVoiceLines.json" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(ProjectDir)voice_lines.json5" DestinationFolder="$(ModOutputDir)" />
+    <Delete Files="$(ModOutputDir)\voice_lines.json" Condition="Exists('$(ModOutputDir)\voice_lines.json')" />
+    <Copy SourceFiles="$(ProjectDir)README.md" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="@(None)" DestinationFolder="$(ModOutputDir)\audio\%(RecursiveDir)" Condition="'%(Extension)' == '.wav' Or '%(Extension)' == '.mp3'" />
+  </Target>
+</Project>
