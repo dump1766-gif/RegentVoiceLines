@@ -2,7 +2,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 
-namespace CharacterVoiceLines.Patches;
+namespace MesugakiRegentVoicePack.Patches;
 
 [HarmonyPatch(typeof(Hook), nameof(Hook.AfterDeath))]
 internal static class DeathPatch

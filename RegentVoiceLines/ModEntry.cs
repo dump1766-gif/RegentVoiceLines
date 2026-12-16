@@ -1,12 +1,12 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 [ModInitializer(nameof(Initialize))]
 public static class ModEntry
 {
-    private const string HarmonyId = "dump.sts2.character_voice_lines";
+    private const string HarmonyId = "dump.sts2.mesugaki_regent_voice_pack";
 
     public static void Initialize()
     {
@@ -16,6 +16,6 @@ public static class ModEntry
         var harmony = new Harmony(HarmonyId);
         harmony.PatchAll(typeof(ModEntry).Assembly);
 
-        VoiceLineLog.Info("CharacterVoiceLines initialized.");
+        VoiceLineLog.Info("Mesugaki Regent Voice Pack initialized.");
     }
 }

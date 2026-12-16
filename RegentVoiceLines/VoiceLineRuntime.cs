@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 internal static class VoiceLineRuntime
 {

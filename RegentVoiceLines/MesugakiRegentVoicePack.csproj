@@ -3,14 +3,14 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>CharacterVoiceLines</AssemblyName>
-    <RootNamespace>CharacterVoiceLines</RootNamespace>
+    <AssemblyName>MesugakiRegentVoicePack</AssemblyName>
+    <RootNamespace>MesugakiRegentVoicePack</RootNamespace>
     <LangVersion>latest</LangVersion>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
     <Version>1.0.0</Version>
-    <ModName>Regent_Voice_Lines_v$(Version)</ModName>
+    <ModName>Mesugaki_Regent_Voice_Pack_v$(Version)</ModName>
     <STS2GamePath Condition="'$(STS2GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</STS2GamePath>
   </PropertyGroup>
 
@@ -37,7 +37,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="CharacterVoiceLines.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="MesugakiRegentVoicePack.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="voice_lines.json5" CopyToOutputDirectory="PreserveNewest" />
     <None Include="README.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="audio\**\*.wav" CopyToOutputDirectory="PreserveNewest" />
@@ -48,7 +48,7 @@
     <MakeDir Directories="$(ModOutputDir)" />
     <MakeDir Directories="$(ModOutputDir)\audio" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
-    <Copy SourceFiles="$(ProjectDir)CharacterVoiceLines.json" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(ProjectDir)MesugakiRegentVoicePack.json" DestinationFolder="$(ModOutputDir)" />
     <Copy SourceFiles="$(ProjectDir)voice_lines.json5" DestinationFolder="$(ModOutputDir)" />
     <Delete Files="$(ModOutputDir)\voice_lines.json" Condition="Exists('$(ModOutputDir)\voice_lines.json')" />
     <Copy SourceFiles="$(ProjectDir)README.md" DestinationFolder="$(ModOutputDir)" />

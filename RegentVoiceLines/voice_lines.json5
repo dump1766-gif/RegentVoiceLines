@@ -5,7 +5,7 @@
   ],
   "nearDeathHpRatio": 0.25,
   "globalCooldownSeconds": 0.45,
-  "volumeDb": 0.0,
+  "volumeDb": -12.0,  // Voice volume in dB. -12 ≈ 25% (default), -14 ≈ 20%, -6 = 50%, 0 = original.
   "eventCooldownSeconds": {
     "attack": 2.0,
     "hurt": 1.5,

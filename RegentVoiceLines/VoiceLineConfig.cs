@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 internal sealed class VoiceLineConfig
 {
@@ -12,7 +12,7 @@ internal sealed class VoiceLineConfig
 
     public double GlobalCooldownSeconds { get; set; } = 0.45;
 
-    public double VolumeDb { get; set; } = 0.0;
+    public double VolumeDb { get; set; } = -12.0;
 
     public Dictionary<string, double> EventCooldownSeconds { get; set; } = new(StringComparer.OrdinalIgnoreCase)
     {

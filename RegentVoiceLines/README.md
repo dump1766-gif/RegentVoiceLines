@@ -1,4 +1,4 @@
-# Regent Voice Lines (JP - Toono Ao)
+# Mesugaki Regent Voice Pack
 
 Japanese voice lines for the Regent in Slay the Spire 2, performed by
 voice actress **Toono Ao (遠野あお)**.
@@ -19,29 +19,18 @@ plays twice in a row.
 
 ## Installation
 
-1. Drop the `Regent_Voice_Lines_v1.0.0/` folder (from the release archive)
-   into your Slay the Spire 2 mods directory:
-
-   ```
-   <Slay the Spire 2>/mods/Regent_Voice_Lines_v1.0.0/
-   ```
-
-   On Windows, the default Steam install is:
-
-   ```
-   C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\
-   ```
-
+1. Click **Subscribe** on the mod's Steam Workshop page. Steam
+   downloads and installs it automatically.
 2. Launch Slay the Spire 2 and click **Load Mods** when prompted.
 3. Start a run with the Regent.
 
 ## Configuration
 
-Open `voice_lines.json5` (any text editor — Notepad works) to tweak:
+Open `voice_lines.json5` in the mod folder (any text editor — Notepad works) to tweak:
 
 ```json5
 {
-  "volumeDb": 0.0,            // Voice volume in dB. 0 = original, -6 ≈ half, +6 ≈ double.
+  "volumeDb": -12.0,          // Voice volume in dB. -12 ≈ 25% (default), -14 ≈ 20%, -6 = 50%, 0 = original.
   "nearDeathHpRatio": 0.25,   // HP fraction at or below which "nearDeath" fires instead of "hurt".
   "globalCooldownSeconds": 0.45,
   "eventCooldownSeconds": {
@@ -80,7 +69,7 @@ Supported audio formats:
 
 ## Compatibility
 
-- Built against Slay the Spire 2 patch v0.103.2.
+- Tested with Slay the Spire 2 v0.115.0.
 - Single-character only (Regent). Other characters get no voice lines.
 - Uses the official `MegaCrit.Sts2.Core.Hooks.Hook` event API, so it
   should be stable across minor STS2 patches and play nicely with other
@@ -95,7 +84,7 @@ The log file is at:
 %APPDATA%\SlayTheSpire2\logs\godot.log
 ```
 
-Search for `CharacterVoiceLines` to see initialization and per-combat
+Search for `MesugakiRegentVoicePack` to see initialization and per-combat
 diagnostics. Common messages:
 
 | Message | What it means |
@@ -119,6 +108,6 @@ You are free to use this mod privately, edit your local copy, and
 include the source in your own personal modifications.
 
 **Please do not** re-upload the voice files or this mod (in whole or
-in part) to Nexus Mods, the Steam Workshop, or any other platform
-without permission. The voice recordings are the property of the voice
+in part) to the Steam Workshop or any other platform without
+permission. The voice recordings are the property of the voice
 actress.

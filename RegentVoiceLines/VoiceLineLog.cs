@@ -1,10 +1,10 @@
 using Godot;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 internal static class VoiceLineLog
 {
-    private const string Prefix = "[CharacterVoiceLines] ";
+    private const string Prefix = "[MesugakiRegentVoicePack] ";
 
     public static void Info(string message) => GD.Print(Prefix + message);
 

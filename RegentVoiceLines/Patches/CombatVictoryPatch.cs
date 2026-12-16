@@ -2,7 +2,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace CharacterVoiceLines.Patches;
+namespace MesugakiRegentVoicePack.Patches;
 
 [HarmonyPatch(typeof(Hook), nameof(Hook.AfterCombatVictory))]
 internal static class CombatVictoryPatch

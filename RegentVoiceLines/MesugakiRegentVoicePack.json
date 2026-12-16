@@ -1,6 +1,6 @@
 {
-  "id": "CharacterVoiceLines",
-  "name": "Regent Voice Lines (JP - Toono Ao)",
+  "id": "MesugakiRegentVoicePack",
+  "name": "Mesugaki Regent Voice Pack",
   "author": "DUMP (mod) / Toono Ao (voice)",
   "description": "Japanese voice lines for the Regent, performed by voice actress Toono Ao. Triggers on combat start, attacks, taking damage, low HP, defeat, and victory.",
   "version": "1.0.0",

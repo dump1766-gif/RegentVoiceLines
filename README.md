@@ -1,4 +1,4 @@
-# Regent Voice Lines (JP - Toono Ao)
+# Mesugaki Regent Voice Pack
 
 Japanese voice acting mod for the Regent in *Slay the Spire 2*, performed
 by voice actress **Toono Ao (遠野あお)**.
@@ -8,7 +8,7 @@ damage, low HP, defeat, and victory.
 
 ## Download
 
-The full mod (source **and** voice recordings) is released on Nexus Mods.
+The full mod (with the voice recordings) is released on the Steam Workshop.
 
 This Git repository contains the **source code only** — the voice
 recordings are intentionally excluded. See the
@@ -21,8 +21,8 @@ RegentVoiceLines/             # repo root
 ├── RegentVoiceLines/         # mod source folder
 │   ├── *.cs                  # C# source
 │   ├── Patches/*.cs          # Harmony patches against STS2's Hook API
-│   ├── CharacterVoiceLines.csproj
-│   ├── CharacterVoiceLines.json   # STS2 mod manifest
+│   ├── MesugakiRegentVoicePack.csproj
+│   ├── MesugakiRegentVoicePack.json   # STS2 mod manifest
 │   ├── voice_lines.json5     # default config (volume, cooldowns, audio map)
 │   ├── README.md             # end-user installation + configuration guide
 │   ├── audio/                # voice clips (empty in this repo)
@@ -47,8 +47,8 @@ dotnet build -c Release
 ```
 
 By default this deploys the built mod to
-`C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Regent_Voice_Lines_v<version>\`,
-where `<version>` is the `<Version>` property in `CharacterVoiceLines.csproj`.
+`C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Mesugaki_Regent_Voice_Pack_v<version>\`,
+where `<version>` is the `<Version>` property in `MesugakiRegentVoicePack.csproj`.
 To target a different install path, copy `local.props.example` to
 `local.props` and edit `STS2GamePath` inside.
 

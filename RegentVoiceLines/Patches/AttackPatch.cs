@@ -1,7 +1,7 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
 
-namespace CharacterVoiceLines.Patches;
+namespace MesugakiRegentVoicePack.Patches;
 
 [HarmonyPatch(typeof(CardModel), "OnPlayWrapper")]
 internal static class AttackPatch

@@ -2,11 +2,11 @@
 
 This folder holds the voice clips played by the mod.
 
-The official release of **Regent Voice Lines (JP - Toono Ao)** includes
+The official release of **Mesugaki Regent Voice Pack** includes
 voice recordings by Toono Ao (遠野あお). Those recordings are **not**
 distributed via this Git repository — they are licensed for use in the
 released mod only. To get the full mod with the original voice files,
-please download the release from Nexus Mods.
+please subscribe to the mod on the Steam Workshop.
 
 ## Using your own audio
 

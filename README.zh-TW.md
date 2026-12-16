@@ -1,4 +1,4 @@
-# Regent Voice Lines (JP - Toono Ao)
+# Mesugaki Regent Voice Pack
 
 為《Slay the Spire 2》儲君（Regent）加入由日本聲優 **遠野あお** 配音的
 日文語音 MOD。
@@ -19,8 +19,11 @@
 ## 開發背景
 
 這份 README 是給 maintainer / 開發者看的。
-玩家面向的英文使用說明在 [`RegentVoiceLines/README.md`](RegentVoiceLines/README.md)，
-Nexus Mods 上要貼的描述在 [`RegentVoiceLines/NEXUS_DESCRIPTION.bbcode`](RegentVoiceLines/NEXUS_DESCRIPTION.bbcode)。
+玩家面向的英文使用說明在 [`RegentVoiceLines/README.md`](RegentVoiceLines/README.md)。
+正式版（含語音）發布在 Steam 工作坊。
+
+- MOD id／dll 名稱：`MesugakiRegentVoicePack`（上架後不要再改）
+- 遊戲內／工作坊顯示名稱：Mesugaki Regent Voice Pack
 
 ## 架構
 
@@ -47,7 +50,7 @@ cd RegentVoiceLines
 dotnet build -c Release
 ```
 
-CSProj 預設會 deploy 到 `C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Regent_Voice_Lines_v<version>\`，
+CSProj 預設會 deploy 到 `C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\Mesugaki_Regent_Voice_Pack_v<version>\`，
 版本號取自 csproj 裡的 `<Version>` 屬性。
 要指定不同的遊戲路徑，把 `RegentVoiceLines/local.props.example` 複製成
 `RegentVoiceLines/local.props` 並改裡面的 `STS2GamePath`。

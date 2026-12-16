@@ -1,6 +1,6 @@
 using Godot;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 internal static class Mp3Loader
 {

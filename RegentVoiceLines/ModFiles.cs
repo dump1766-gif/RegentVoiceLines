@@ -1,11 +1,11 @@
 using MegaCrit.Sts2.Core.Modding;
 
-namespace CharacterVoiceLines;
+namespace MesugakiRegentVoicePack;
 
 internal static class ModFiles
 {
-    // Must match "id" in CharacterVoiceLines.json.
-    public const string ModId = "CharacterVoiceLines";
+    // Must match "id" in MesugakiRegentVoicePack.json.
+    public const string ModId = "MesugakiRegentVoicePack";
 
     private static ModStorage? _storage;
 
