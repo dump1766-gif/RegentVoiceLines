@@ -8,11 +8,11 @@ internal static class WavLoader
     private const ushort FormatFloat = 3;
     private const ushort FormatExtensible = 0xFFFE;
 
-    public static AudioStreamWav? Load(string path)
+    public static AudioStreamWav? Load(string path, byte[] bytes)
     {
         try
         {
-            return LoadInternal(path);
+            return LoadInternal(path, bytes);
         }
         catch (Exception ex)
         {
@@ -21,9 +21,9 @@ internal static class WavLoader
         }
     }
 
-    private static AudioStreamWav? LoadInternal(string path)
+    private static AudioStreamWav? LoadInternal(string path, byte[] bytes)
     {
-        using var reader = new BinaryReader(File.OpenRead(path));
+        using var reader = new BinaryReader(new MemoryStream(bytes, writable: false));
 
         if (new string(reader.ReadChars(4)) != "RIFF")
         {

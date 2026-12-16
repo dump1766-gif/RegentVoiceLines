@@ -10,6 +10,7 @@ public static class ModEntry
 
     public static void Initialize()
     {
+        ModFiles.Initialize();
         VoiceLineRuntime.Initialize();
 
         var harmony = new Harmony(HarmonyId);

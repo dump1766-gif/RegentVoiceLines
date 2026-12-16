@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace CharacterVoiceLines;
 
@@ -35,27 +34,14 @@ internal sealed class VoiceLineConfig
         ["winBattle"] = []
     };
 
-    [JsonIgnore]
-    public string ConfigPath { get; private set; } = string.Empty;
-
-    [JsonIgnore]
-    public string ModDirectory { get; private set; } = string.Empty;
+    public const string FileName = "voice_lines.json5";
 
     public static VoiceLineConfig Load()
     {
-        var modDirectory = ResolveModDirectory();
-        var configPath = Path.Combine(modDirectory, "voice_lines.json5");
-        if (!File.Exists(configPath))
-        {
-            var legacyPath = Path.Combine(modDirectory, "voice_lines.json");
-            if (File.Exists(legacyPath))
-            {
-                configPath = legacyPath;
-            }
-        }
+        var text = ModFiles.ReadText(FileName);
 
         VoiceLineConfig config;
-        if (File.Exists(configPath))
+        if (text != null)
         {
             var options = new JsonSerializerOptions
             {
@@ -63,16 +49,14 @@ internal sealed class VoiceLineConfig
                 ReadCommentHandling = JsonCommentHandling.Skip,
                 AllowTrailingCommas = true
             };
-            config = JsonSerializer.Deserialize<VoiceLineConfig>(File.ReadAllText(configPath), options) ?? new VoiceLineConfig();
+            config = JsonSerializer.Deserialize<VoiceLineConfig>(text, options) ?? new VoiceLineConfig();
         }
         else
         {
             config = new VoiceLineConfig();
-            VoiceLineLog.Warn($"voice_lines.json5 was not found at {configPath}; using defaults.");
+            VoiceLineLog.Warn($"{FileName} was not found in the mod folder; using defaults.");
         }
 
-        config.ConfigPath = configPath;
-        config.ModDirectory = modDirectory;
         config.Normalize();
         return config;
     }
@@ -85,21 +69,6 @@ internal sealed class VoiceLineConfig
     public double CooldownFor(string eventName)
     {
         return EventCooldownSeconds.TryGetValue(eventName, out var cooldown) ? cooldown : 0;
-    }
-
-    private static string ResolveModDirectory()
-    {
-        var assemblyPath = typeof(VoiceLineConfig).Assembly.Location;
-        if (!string.IsNullOrWhiteSpace(assemblyPath))
-        {
-            var assemblyDirectory = Path.GetDirectoryName(assemblyPath);
-            if (!string.IsNullOrWhiteSpace(assemblyDirectory))
-            {
-                return assemblyDirectory;
-            }
-        }
-
-        return AppContext.BaseDirectory;
     }
 
     private void Normalize()

@@ -8,13 +8,14 @@ internal static class VoiceLinePlayer
     {
         try
         {
-            if (!File.Exists(path))
+            var data = ModFiles.ReadBytes(path);
+            if (data == null)
             {
                 VoiceLineLog.Warn($"Missing voice file: {path}");
                 return;
             }
 
-            var stream = AudioFileLoader.Load(path);
+            var stream = AudioFileLoader.Load(path, data);
             if (stream == null)
             {
                 return;

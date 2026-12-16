@@ -23,7 +23,7 @@ internal static class VoiceLineRuntime
     public static void Initialize()
     {
         Config = VoiceLineConfig.Load();
-        VoiceLineLog.Info($"Loaded config from {Config.ConfigPath}");
+        VoiceLineLog.Info($"Loaded {VoiceLineConfig.FileName}.");
     }
 
     public static void OnCardPlayed(CardModel card)
@@ -160,7 +160,7 @@ internal static class VoiceLineRuntime
 
     private static void Play(string eventName, bool ignoreCooldown = false)
     {
-        string? fullPath;
+        string relativePath;
         lock (Sync)
         {
             if (!ignoreCooldown && IsCoolingDown(eventName)) return;
@@ -170,7 +170,7 @@ internal static class VoiceLineRuntime
                 .ToList();
             if (candidates.Count == 0) return;
 
-            string? relativePath = null;
+            string? picked = null;
             if (candidates.Count > 1 && LastPathByEvent.TryGetValue(eventName, out var lastPath))
             {
                 var pool = candidates
@@ -178,14 +178,10 @@ internal static class VoiceLineRuntime
                     .ToList();
                 if (pool.Count > 0)
                 {
-                    relativePath = pool[Rng.Next(pool.Count)];
+                    picked = pool[Rng.Next(pool.Count)];
                 }
             }
-            relativePath ??= candidates[Rng.Next(candidates.Count)];
-
-            fullPath = Path.IsPathRooted(relativePath)
-                ? relativePath
-                : Path.Combine(Config.ModDirectory, relativePath.Replace('/', Path.DirectorySeparatorChar));
+            relativePath = picked ?? candidates[Rng.Next(candidates.Count)];
 
             var now = DateTimeOffset.UtcNow;
             _lastPlayed = now;
@@ -193,7 +189,7 @@ internal static class VoiceLineRuntime
             LastPathByEvent[eventName] = relativePath;
         }
 
-        VoiceLinePlayer.PlayAudio(fullPath);
+        VoiceLinePlayer.PlayAudio(relativePath);
     }
 
     private static bool IsCoolingDown(string eventName)

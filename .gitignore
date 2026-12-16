@@ -18,9 +18,9 @@
 # Nexus / launch deliverables (kept locally only, not source)
 NEXUS_DESCRIPTION.bbcode
 NEXUS_DESCRIPTION.en.md
-NEXUS_DESCRIPTION.ja.md
-NEXUS_DESCRIPTION.ja.pdf
 md_to_pdf.py
+VOICE_ACTOR_CONFIRMATION.ja.md
+VOICE_ACTOR_CONFIRMATION.ja.pdf
 
 # IDE / editor
 .vs/
