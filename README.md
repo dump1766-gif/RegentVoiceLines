@@ -1,7 +1,7 @@
 # Mesugaki Regent Voice Pack
 
 Japanese voice acting mod for the Regent in *Slay the Spire 2*, performed
-by voice actress **Toono Ao (遠野あお)**.
+by voice actress **遠野あお**.
 
 The Regent speaks in six combat moments: combat start, attacks, taking
 damage, low HP, defeat, and victory.
@@ -65,12 +65,17 @@ stay completely silent.
 
 ## Credits
 
-- **Voice acting** — Toono Ao (遠野あお)
+- **Voice acting** — 遠野あお ([X](https://x.com/tonoao0908))
+  - Voice work inquiries: <https://voisuko.com/voice-actors/837>
 - **Mod programming** — DUMP
 
 ## License
 
 Source code: [MIT](LICENSE).
 
-Voice recordings: property of Toono Ao, licensed only for use in the
+Voice recordings: property of 遠野あお, licensed only for use in the
 official release of this mod. Excluded from this repository.
+
+Streams and videos (including monetized ones) that use this mod are
+welcome. A credit such as **CV: 遠野あお** in the description is
+appreciated.

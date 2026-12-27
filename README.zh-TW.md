@@ -57,6 +57,8 @@ CSProj 預設會 deploy 到 `C:\Program Files (x86)\Steam\steamapps\common\Slay 
 
 ## 信用 / 授權
 
-- 配音：**遠野あお (Toono Ao)**
+- 配音：**遠野あお**（[X](https://x.com/tonoao0908)）
+  - 配音工作委託：<https://voisuko.com/voice-actors/837>
 - MOD 開發：DUMP
-- 配音版權歸聲優所有，禁止任何形式的重上傳或二次散布。
+- 配音版權歸聲優所有，禁止任何形式的重上傳或二次散布，也禁止用於 AI 訓練或語音合成。
+- 實況與影片（含有收益的頻道）可以使用本 MOD，歡迎在說明欄標註「CV：遠野あお」。

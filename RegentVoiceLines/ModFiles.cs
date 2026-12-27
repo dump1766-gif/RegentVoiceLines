@@ -1,32 +1,43 @@
-using MegaCrit.Sts2.Core.Modding;
-
 namespace MesugakiRegentVoicePack;
 
+// Reads files shipped with this mod, and nothing outside the mod's own folder.
+//
+// The game's ModStorage API would do this for us, but it only exists in newer game versions
+// (present in v0.115.0, missing in v0.111.1). Switch to ModStorage.ReadModFolderBytes/Text
+// once the default Steam branch has it.
 internal static class ModFiles
 {
-    // Must match "id" in MesugakiRegentVoicePack.json.
-    public const string ModId = "MesugakiRegentVoicePack";
-
-    private static ModStorage? _storage;
-
-    // ModStorage.For only works once the mod is in the mod list, i.e. from the initializer onward.
-    public static void Initialize()
-    {
-        _storage = ModStorage.For(ModId);
-    }
+    private static readonly string? Root = FindRoot();
 
     public static byte[]? ReadBytes(string name)
     {
-        return _storage?.ReadModFolderBytes(Normalize(name));
+        var path = Resolve(name);
+        return path == null ? null : File.ReadAllBytes(path);
     }
 
     public static string? ReadText(string name)
     {
-        return _storage?.ReadModFolderText(Normalize(name));
+        var path = Resolve(name);
+        return path == null ? null : File.ReadAllText(path);
     }
 
-    private static string Normalize(string name)
+    private static string? Resolve(string name)
     {
-        return name.Replace('\\', '/').TrimStart('/');
+        if (Root == null) return null;
+
+        var path = Path.GetFullPath(Path.Combine(Root, name.Replace('\\', '/').TrimStart('/')));
+        if (!path.StartsWith(Root, StringComparison.OrdinalIgnoreCase))
+        {
+            VoiceLineLog.Warn($"Ignored a path outside the mod folder: {name}");
+            return null;
+        }
+
+        return File.Exists(path) ? path : null;
+    }
+
+    private static string? FindRoot()
+    {
+        var folder = Path.GetDirectoryName(typeof(ModFiles).Assembly.Location);
+        return string.IsNullOrEmpty(folder) ? null : Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
     }
 }

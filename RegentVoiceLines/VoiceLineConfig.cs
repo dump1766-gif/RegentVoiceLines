@@ -14,6 +14,8 @@ internal sealed class VoiceLineConfig
 
     public double VolumeDb { get; set; } = -12.0;
 
+    public bool MuteOriginalDeathSound { get; set; } = true;
+
     public Dictionary<string, double> EventCooldownSeconds { get; set; } = new(StringComparer.OrdinalIgnoreCase)
     {
         ["attack"] = 0.7,

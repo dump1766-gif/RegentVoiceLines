@@ -3,7 +3,7 @@
 This folder holds the voice clips played by the mod.
 
 The official release of **Mesugaki Regent Voice Pack** includes
-voice recordings by Toono Ao (遠野あお). Those recordings are **not**
+voice recordings by 遠野あお. Those recordings are **not**
 distributed via this Git repository — they are licensed for use in the
 released mod only. To get the full mod with the original voice files,
 please subscribe to the mod on the Steam Workshop.

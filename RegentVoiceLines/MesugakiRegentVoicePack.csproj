@@ -37,11 +37,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="MesugakiRegentVoicePack.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="voice_lines.json5" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="README.md" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="audio\**\*.wav" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="audio\**\*.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="MesugakiRegentVoicePack.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="voice_lines.json5" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="audio\**\*.wav;audio\**\*.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <ModAudio Include="audio\**\*.wav;audio\**\*.mp3" />
   </ItemGroup>
 
   <Target Name="InstallMod" AfterTargets="Build" Condition="Exists('$(STS2GamePath)')">
@@ -52,6 +52,6 @@
     <Copy SourceFiles="$(ProjectDir)voice_lines.json5" DestinationFolder="$(ModOutputDir)" />
     <Delete Files="$(ModOutputDir)\voice_lines.json" Condition="Exists('$(ModOutputDir)\voice_lines.json')" />
     <Copy SourceFiles="$(ProjectDir)README.md" DestinationFolder="$(ModOutputDir)" />
-    <Copy SourceFiles="@(None)" DestinationFolder="$(ModOutputDir)\audio\%(RecursiveDir)" Condition="'%(Extension)' == '.wav' Or '%(Extension)' == '.mp3'" />
+    <Copy SourceFiles="@(ModAudio)" DestinationFolder="$(ModOutputDir)\audio\%(RecursiveDir)" />
   </Target>
 </Project>

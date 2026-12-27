@@ -6,6 +6,7 @@
   "nearDeathHpRatio": 0.25,
   "globalCooldownSeconds": 0.45,
   "volumeDb": -12.0,  // Voice volume in dB. -12 ≈ 25% (default), -14 ≈ 20%, -6 = 50%, 0 = original.
+  "muteOriginalDeathSound": true,  // Mute the game's own Regent death sound so it does not overlap the voice line.
   "eventCooldownSeconds": {
     "attack": 2.0,
     "hurt": 1.5,

@@ -8,14 +8,15 @@
 # Local config (per-machine paths etc.)
 **/local.props
 
-# Voice recordings — property of Toono Ao, not distributed via this repo.
-# Get the full release from Nexus Mods.
+# Voice recordings — property of 遠野あお, not distributed via this repo.
+# Get the full release from the Steam Workshop.
 **/audio/*.wav
 **/audio/*.mp3
 **/audio/*.ogg
 **/audio/*.flac
 
-# Nexus / launch deliverables (kept locally only, not source)
+# Release deliverables (kept locally only, not source)
+/workshop/
 NEXUS_DESCRIPTION.bbcode
 NEXUS_DESCRIPTION.en.md
 md_to_pdf.py

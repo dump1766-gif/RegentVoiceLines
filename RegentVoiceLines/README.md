@@ -1,7 +1,7 @@
 # Mesugaki Regent Voice Pack
 
 Japanese voice lines for the Regent in Slay the Spire 2, performed by
-voice actress **Toono Ao (遠野あお)**.
+voice actress **遠野あお**.
 
 The mod triggers her voice at six key moments in combat:
 
@@ -31,6 +31,7 @@ Open `voice_lines.json5` in the mod folder (any text editor — Notepad works) t
 ```json5
 {
   "volumeDb": -12.0,          // Voice volume in dB. -12 ≈ 25% (default), -14 ≈ 20%, -6 = 50%, 0 = original.
+  "muteOriginalDeathSound": true,  // Mute the game's own Regent death sound so it does not overlap the voice line.
   "nearDeathHpRatio": 0.25,   // HP fraction at or below which "nearDeath" fires instead of "hurt".
   "globalCooldownSeconds": 0.45,
   "eventCooldownSeconds": {
@@ -54,6 +55,11 @@ Open `voice_lines.json5` in the mod folder (any text editor — Notepad works) t
 
 You must restart the game after editing `voice_lines.json5`.
 
+Steam Workshop mods are stored under your Steam library, in
+`steamapps\workshop\content\2868840\<Workshop item ID>\`. The item ID is
+the number at the end of the Workshop page's URL. Steam may overwrite
+your changes when the mod updates, so keep a copy of any edited files.
+
 ### Replacing or adding clips
 
 Drop your own `.wav` or `.mp3` files into the `audio/` folder, then list
@@ -69,7 +75,7 @@ Supported audio formats:
 
 ## Compatibility
 
-- Tested with Slay the Spire 2 v0.115.0.
+- Tested with Slay the Spire 2 v0.111.1 (default branch) and v0.115.0 (public beta).
 - Single-character only (Regent). Other characters get no voice lines.
 - Uses the official `MegaCrit.Sts2.Core.Hooks.Hook` event API, so it
   should be stable across minor STS2 patches and play nicely with other
@@ -99,7 +105,8 @@ matches an actual file under `audio/`.
 
 ## Credits
 
-- **Voice acting** — Toono Ao (遠野あお)
+- **Voice acting** — 遠野あお ([X](https://x.com/tonoao0908))
+  - Voice work inquiries: <https://voisuko.com/voice-actors/837>
 - **Mod programming** — DUMP
 
 ## Permissions
@@ -109,5 +116,10 @@ include the source in your own personal modifications.
 
 **Please do not** re-upload the voice files or this mod (in whole or
 in part) to the Steam Workshop or any other platform without
-permission. The voice recordings are the property of the voice
-actress.
+permission. The voice recordings are the property of 遠野あお.
+Extracting them, reusing them elsewhere, and using them for AI training
+or voice synthesis are not allowed.
+
+Streams and videos (including monetized ones) that use this mod are
+welcome. A credit such as **CV: 遠野あお** in the description is
+appreciated.

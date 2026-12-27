@@ -94,6 +94,26 @@ internal static class VoiceLineRuntime
         }
     }
 
+    public static bool ShouldMuteOriginalDeathSound(Player player)
+    {
+        if (!Config.Enabled || !Config.MuteOriginalDeathSound) return false;
+
+        try
+        {
+            // Other players' deaths have no voice line here, so they keep the game's sound.
+            if (!LocalContext.IsMe(player) || !IsTargetCharacter(player)) return false;
+            if (Config.LinesFor("death").Count == 0) return false;
+
+            VoiceLineLog.Info("Muted the game's own death sound.");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            VoiceLineLog.Warn($"ShouldMuteOriginalDeathSound failed: {ex.Message}");
+            return false;
+        }
+    }
+
     public static void OnCombatStart(IRunState runState)
     {
         if (!Config.Enabled) return;
