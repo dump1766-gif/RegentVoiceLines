@@ -97,6 +97,7 @@ internal static class VoiceLineRuntime
     public static bool ShouldMuteOriginalDeathSound(Player player)
     {
         if (!Config.Enabled || !Config.MuteOriginalDeathSound) return false;
+        if (VoiceVolume.IsMuted) return false;
 
         try
         {
@@ -138,6 +139,18 @@ internal static class VoiceLineRuntime
     {
         if (!Config.Enabled || !_isRegentRun) return;
         Play("winBattle");
+    }
+
+    // Lets the player hear the new volume after moving the slider.
+    public static void PlayPreview()
+    {
+        if (!Config.Enabled) return;
+
+        var lines = Config.LinesFor("enterBattle").Where(path => !string.IsNullOrWhiteSpace(path)).ToList();
+        if (lines.Count > 0)
+        {
+            VoiceLinePlayer.PlayAudio(lines[Rng.Next(lines.Count)], preview: true);
+        }
     }
 
     private static bool DetectRegentRun(IRunState runState)

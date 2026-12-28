@@ -24,13 +24,23 @@ plays twice in a row.
 2. Launch Slay the Spire 2 and click **Load Mods** when prompted.
 3. Start a run with the Regent.
 
-## Configuration
+## Volume
+
+Open **Settings > Sound** in the game and move the **Regent Voice Volume**
+slider, right below the SFX volume. Releasing the slider plays a sample
+line. The default is 80%. At 0% the voice is off and the game's own Regent
+death sound plays again. The change applies right away and is kept
+when the mod updates.
+
+The voice also follows the game's master and SFX volume.
+
+## Advanced configuration
 
 Open `voice_lines.json5` in the mod folder (any text editor — Notepad works) to tweak:
 
 ```json5
 {
-  "volumeDb": -12.0,          // Voice volume in dB. -12 ≈ 25% (default), -14 ≈ 20%, -6 = 50%, 0 = original.
+  "volumeDb": -1.94,          // Starting voice volume in dB (-1.94 ≈ 80%, -6 ≈ 50%, -12 ≈ 25%). Once you move the in-game slider, the slider wins.
   "muteOriginalDeathSound": true,  // Mute the game's own Regent death sound so it does not overlap the voice line.
   "nearDeathHpRatio": 0.25,   // HP fraction at or below which "nearDeath" fires instead of "hurt".
   "globalCooldownSeconds": 0.45,
@@ -98,6 +108,7 @@ diagnostics. Common messages:
 | `Combat start: regent run = True.` | The mod detected a Regent run and will play voice lines. |
 | `Combat start: regent run = False.` | You picked a non-Regent character; the mod will stay silent. |
 | `Missing voice file: ...` | Path in `voice_lines.json5` does not exist. Check the filename. |
+| `Could not add the voice volume slider: ...` | The game's settings page changed. Voice lines still play; please report it. |
 | `Only PCM WAV files are supported` | Re-export your WAV as PCM. |
 
 If a clip never plays, double-check the path in `voice_lines.json5`

@@ -4,8 +4,13 @@ namespace MesugakiRegentVoicePack;
 
 internal static class VoiceLinePlayer
 {
-    public static void PlayAudio(string path)
+    private static readonly StringName SfxBus = "SFX";
+    private static AudioStreamPlayer? _preview;
+
+    public static void PlayAudio(string path, bool preview = false)
     {
+        if (VoiceVolume.IsMuted) return;
+
         try
         {
             var data = ModFiles.ReadBytes(path);
@@ -27,7 +32,7 @@ internal static class VoiceLinePlayer
                 return;
             }
 
-            Callable.From(() => SpawnPlayer(tree, stream)).CallDeferred();
+            Callable.From(() => SpawnPlayer(tree, stream, preview)).CallDeferred();
         }
         catch (Exception ex)
         {
@@ -35,16 +40,23 @@ internal static class VoiceLinePlayer
         }
     }
 
-    private static void SpawnPlayer(SceneTree tree, AudioStream stream)
+    private static void SpawnPlayer(SceneTree tree, AudioStream stream, bool preview)
     {
+        if (preview && GodotObject.IsInstanceValid(_preview))
+        {
+            _preview!.QueueFree();
+        }
+
         var player = new AudioStreamPlayer
         {
             Stream = stream,
-            Bus = "Master",
-            VolumeDb = (float)VoiceLineRuntime.Config.VolumeDb
+            // The SFX bus follows both the SFX and the master volume sliders.
+            Bus = AudioServer.GetBusIndex(SfxBus) >= 0 ? SfxBus : "Master",
+            VolumeDb = VoiceVolume.Db
         };
         player.Finished += player.QueueFree;
         tree.Root.AddChild(player);
         player.Play();
+        if (preview) _preview = player;
     }
 }

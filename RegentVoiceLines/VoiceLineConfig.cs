@@ -12,7 +12,7 @@ internal sealed class VoiceLineConfig
 
     public double GlobalCooldownSeconds { get; set; } = 0.45;
 
-    public double VolumeDb { get; set; } = -12.0;
+    public double VolumeDb { get; set; } = -1.94;
 
     public bool MuteOriginalDeathSound { get; set; } = true;
 
