@@ -20,7 +20,7 @@
 
 這份 README 是給 maintainer / 開發者看的。
 玩家面向的英文使用說明在 [`RegentVoiceLines/README.md`](RegentVoiceLines/README.md)。
-正式版（含語音）發布在 Steam 工作坊。
+正式版（含語音）發布在 Steam 工作坊：[Mesugaki Regent Voice Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864401360)。
 
 - MOD id／dll 名稱：`MesugakiRegentVoicePack`（上架後不要再改）
 - 遊戲內／工作坊顯示名稱：Mesugaki Regent Voice Pack

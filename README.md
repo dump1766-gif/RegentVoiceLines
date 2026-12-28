@@ -8,7 +8,8 @@ damage, low HP, defeat, and victory.
 
 ## Download
 
-The full mod (with the voice recordings) is released on the Steam Workshop.
+The full mod (with the voice recordings) is released on the Steam Workshop:
+**[Mesugaki Regent Voice Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864401360)**
 
 This Git repository contains the **source code only** — the voice
 recordings are intentionally excluded. See the
