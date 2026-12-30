@@ -4,12 +4,15 @@ using Godot;
 namespace MesugakiRegentVoicePack;
 
 // The voice volume chosen on the game's sound settings page. Until the player moves that slider,
-// volumeDb from voice_lines.json5 applies.
+// volumeDb from voice_lines.json5 applies. Like the game's own sliders, the gain is the square of the
+// slider value, so 50% plays at a quarter of the original amplitude.
 internal static class VoiceVolume
 {
     private sealed class Saved
     {
-        public int? VoiceVolumePercent { get; set; }
+        // v1.1.0 saved "VoiceVolumePercent" on a different scale. It is ignored on purpose, so everyone
+        // starts from the default again.
+        public int? VoiceVolume { get; set; }
     }
 
     private static int? _percent;
@@ -22,7 +25,7 @@ internal static class VoiceVolume
         {
             Load();
             return _percent
-                ?? Math.Clamp((int)Math.Round(Mathf.DbToLinear(VoiceLineRuntime.Config.VolumeDb) * 100), 0, 100);
+                ?? Math.Clamp((int)Math.Round(Math.Sqrt(Mathf.DbToLinear(VoiceLineRuntime.Config.VolumeDb)) * 100), 0, 100);
         }
     }
 
@@ -34,7 +37,7 @@ internal static class VoiceVolume
         {
             Load();
             return _percent is { } percent
-                ? (float)Mathf.LinearToDb(percent / 100.0)
+                ? (float)Mathf.LinearToDb(percent / 100.0 * (percent / 100.0))
                 : (float)VoiceLineRuntime.Config.VolumeDb;
         }
     }
@@ -51,7 +54,7 @@ internal static class VoiceVolume
     {
         if (!_dirty) return;
         _dirty = false;
-        ModSettingsStore.Write(JsonSerializer.Serialize(new Saved { VoiceVolumePercent = _percent }));
+        ModSettingsStore.Write(JsonSerializer.Serialize(new Saved { VoiceVolume = _percent }));
         VoiceLineLog.Info($"Saved voice volume: {_percent}%.");
     }
 
@@ -64,7 +67,7 @@ internal static class VoiceVolume
         {
             var text = ModSettingsStore.Read();
             if (string.IsNullOrWhiteSpace(text)) return;
-            if (JsonSerializer.Deserialize<Saved>(text)?.VoiceVolumePercent is { } percent)
+            if (JsonSerializer.Deserialize<Saved>(text)?.VoiceVolume is { } percent)
             {
                 _percent = Math.Clamp(percent, 0, 100);
                 VoiceLineLog.Info($"Loaded voice volume: {_percent}%.");

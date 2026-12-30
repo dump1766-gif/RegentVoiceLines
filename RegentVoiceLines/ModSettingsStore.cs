@@ -1,6 +1,4 @@
-using System.Runtime.CompilerServices;
 using Godot;
-using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Saves;
 
 namespace MesugakiRegentVoicePack;
@@ -17,14 +15,15 @@ internal static class ModSettingsStore
     // ModStorage's folder name for this mod id.
     private const string LegacyFolder = "mod_data/mesugakiregentvoicepack-bde069d9423dd306/data";
 
-    private static readonly bool HasModStorage =
-        typeof(SaveManager).Assembly.GetType("MegaCrit.Sts2.Core.Modding.ModStorage") != null;
+    // Looked up by name, so the mod builds and runs on game versions with and without it.
+    private static readonly Type? ModStorageType =
+        typeof(SaveManager).Assembly.GetType("MegaCrit.Sts2.Core.Modding.ModStorage");
 
     public static string? Read()
     {
         try
         {
-            return HasModStorage ? ReadModStorage() : ReadLegacy();
+            return ModStorageType != null ? ReadModStorage() : ReadLegacy();
         }
         catch (Exception ex)
         {
@@ -37,7 +36,7 @@ internal static class ModSettingsStore
     {
         try
         {
-            if (!HasModStorage)
+            if (ModStorageType == null)
             {
                 WriteLegacy(text);
             }
@@ -52,17 +51,21 @@ internal static class ModSettingsStore
         }
     }
 
-    // ModStorage may only be touched inside these two methods: running any method that mentions a missing
-    // type fails, and NoInlining keeps them separate from their callers.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static string? ReadModStorage()
+    private static string? ReadModStorage() =>
+        (bool)CallModStorage("Exists", FileName)! ? (string?)CallModStorage("ReadText", FileName) : null;
+
+    private static bool WriteModStorage(string text) => (bool)CallModStorage("WriteText", FileName, text)!;
+
+    // Every ModStorage method used here takes only strings.
+    private static object? CallModStorage(string method, params object[] args)
     {
-        var storage = ModStorage.For(ModId);
-        return storage.Exists(FileName) ? storage.ReadText(FileName) : null;
+        var storage = FindMethod("For", 1).Invoke(null, [ModId]);
+        return FindMethod(method, args.Length).Invoke(storage, args);
     }
 
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool WriteModStorage(string text) => ModStorage.For(ModId).WriteText(FileName, text);
+    private static System.Reflection.MethodInfo FindMethod(string name, int argCount) =>
+        ModStorageType!.GetMethod(name, Enumerable.Repeat(typeof(string), argCount).ToArray())
+        ?? throw new MissingMethodException(ModStorageType.FullName, name);
 
     private static string? ReadLegacy()
     {

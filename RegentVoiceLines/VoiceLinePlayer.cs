@@ -4,7 +4,6 @@ namespace MesugakiRegentVoicePack;
 
 internal static class VoiceLinePlayer
 {
-    private static readonly StringName SfxBus = "SFX";
     private static AudioStreamPlayer? _preview;
 
     public static void PlayAudio(string path, bool preview = false)
@@ -50,8 +49,8 @@ internal static class VoiceLinePlayer
         var player = new AudioStreamPlayer
         {
             Stream = stream,
-            // The SFX bus follows both the SFX and the master volume sliders.
-            Bus = AudioServer.GetBusIndex(SfxBus) >= 0 ? SfxBus : "Master",
+            // Follows the master volume only; the voice has its own slider next to the SFX one.
+            Bus = "Master",
             VolumeDb = VoiceVolume.Db
         };
         player.Finished += player.QueueFree;

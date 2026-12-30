@@ -3,7 +3,7 @@
   "name": "Mesugaki Regent Voice Pack",
   "author": "DUMP (mod) / 遠野あお (voice)",
   "description": "Japanese voice lines for the Regent, performed by voice actress 遠野あお. Triggers on combat start, attacks, taking damage, low HP, defeat, and victory.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "has_pck": false,
   "has_dll": true,
   "dependencies": [],

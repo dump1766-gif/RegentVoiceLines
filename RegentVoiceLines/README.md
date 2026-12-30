@@ -28,11 +28,11 @@ plays twice in a row.
 
 Open **Settings > Sound** in the game and move the **Regent Voice Volume**
 slider, right below the SFX volume. Releasing the slider plays a sample
-line. The default is 80%. At 0% the voice is off and the game's own Regent
+line. The default is 50%. At 0% the voice is off and the game's own Regent
 death sound plays again. The change applies right away and is kept
 when the mod updates.
 
-The voice also follows the game's master and SFX volume.
+The voice also follows the game's master volume, but not the SFX volume.
 
 ## Advanced configuration
 
@@ -40,7 +40,7 @@ Open `voice_lines.json5` in the mod folder (any text editor — Notepad works) t
 
 ```json5
 {
-  "volumeDb": -1.94,          // Starting voice volume in dB (-1.94 ≈ 80%, -6 ≈ 50%, -12 ≈ 25%). Once you move the in-game slider, the slider wins.
+  "volumeDb": -12.0,          // Starting voice volume in dB (-12 = slider at 50%, -4 ≈ 80%, 0 = 100%, the original recording). Once you move the in-game slider, the slider wins.
   "muteOriginalDeathSound": true,  // Mute the game's own Regent death sound so it does not overlap the voice line.
   "nearDeathHpRatio": 0.25,   // HP fraction at or below which "nearDeath" fires instead of "hurt".
   "globalCooldownSeconds": 0.45,
